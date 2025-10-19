@@ -111,9 +111,10 @@ board_colors[$idx]="empty"
 char="${game_board[$idx]}"
 color="${board_colors[$idx]}"
 
-# 获取数组长度
+# 获取数组长度，@表示数组的所有元素，#获取长度
 TOTAL_WORDS=${#WORD_LIST[@]}
 ```
+
 
 #### 读取文件到数组
 ```bash
@@ -173,6 +174,8 @@ stty echo
 
 ### 输入处理
 #### 读取单个字符
+
+可以重定位到输入位置，如/dev/null就是会被立即丢弃的Linux空设备
 ```bash
 # 读取单个字符，不需要回车
 read -rsn1 char
@@ -182,6 +185,10 @@ read -rsn2 -t 0.1 char2 2>/dev/null
 ```
 
 ### 其他
+加载文件
+`source "$SCRIPT_DIR/config.sh"`类似于lua的dofile，在当前进程执行一个脚本，保留函数和变量
+
+
 信号处理
 ```bash
 # 设置退出时的清理操作
@@ -199,3 +206,7 @@ target_word="${WORD_LIST[$((RANDOM % TOTAL_WORDS))]}"
 # 获取当前日期
 flag="WORDLE_GUI_MASTER_$(date +%Y%m%d)_${wins}WINS"
 ```
+
+tr 
+一个用于字符替换、删除或压缩的 Linux 命令。
+`tr '[:lower:]' '[:upper:]'`将小写字母的字符集转成大写的
